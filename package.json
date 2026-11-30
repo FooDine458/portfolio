@@ -1,0 +1,12 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "scripts": {
+    "dev": "live-server --port=5173 --no-browser --entry-file=index.html",
+    "start": "npm run dev"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "shadcn": "^4.19.0"
+  }
+}

@@ -19,7 +19,7 @@
    -------------------------------------------------------------------------- */
 const CONTACT = {
   endpoint: 'https://api.web3forms.com/submit',
-  accessKey: 'PASTE_YOUR_WEB3FORMS_ACCESS_KEY_HERE',
+  accessKey: '57089493-1461-4176-8e9d-7346c47a08ba',
   fallbackEmail: 'limfudine@gmail.com'
 };
 
