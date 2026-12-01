@@ -327,33 +327,15 @@ html {
 }
 
 /* --------------------------------------------------------------------------
-   Lanyard. The strap and card rotate together about the top of the strap
-   (see main.js). The card gets a small extra lag about the clip so it
-   trails the strap instead of moving as one stiff plank.
+   Hero portrait and outlined headline. The portrait is a pre-cut, greyscale
+   subject (assets/profile-cutout.webp); only its base fades into the strip.
    -------------------------------------------------------------------------- */
-.lanyard-swing {
-  transform-origin: 50% 0;
-  will-change: transform;
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #e8edf4;
 }
 
-.lanyard-strap {
-  background: linear-gradient(
-    90deg,
-    rgba(200, 255, 0, 0.55) 0 2px,
-    #0b0f14 2px calc(100% - 2px),
-    rgba(200, 255, 0, 0.55) calc(100% - 2px)
-  );
-}
-
-.lanyard-clip {
-  background: linear-gradient(90deg, #7d8793, #e9eef3 45%, #7d8793);
-}
-
-.lanyard-card {
-  transform-origin: 50% 0;
-  will-change: transform;
-}
-
-.lanyard-card.is-grabbed {
-  cursor: grabbing;
+.hero-portrait {
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
 }

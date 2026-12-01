@@ -113,98 +113,17 @@ if (logoLoop) {
 }
 
 /* --------------------------------------------------------------------------
-   Lanyard. One pendulum: the strap and card swing about the top of the strap.
-   Drag the card and it follows the pointer; let go and it swings back under
-   gravity, damped, with a faint breeze so it never sits dead still. The loop
-   only runs while the hero is on screen. With reduced motion there is no
-   autonomous movement: the card can be dragged and snaps back on release.
+   Hero clock. Local time in Phnom Penh, whatever the visitor's timezone.
    -------------------------------------------------------------------------- */
-const lanyard = document.getElementById('lanyard');
-const lanyardSwing = document.getElementById('lanyardSwing');
-const lanyardCard = document.getElementById('lanyardCard');
+const heroClock = document.getElementById('heroClock');
 
-if (lanyard && lanyardSwing && lanyardCard) {
-  const STIFFNESS = 6;
-  const DAMPING = 0.7;
-  const MAX_ANGLE = 1.1;
-  const clamp = (v, lim) => Math.max(-lim, Math.min(lim, v));
-
-  let angle = prefersReducedMotion ? 0 : 0.5; // starts swung out, so it swings in
-  let vel = 0;
-  let lag = 0;
-  let drag = null;
-  let last = performance.now();
-  let raf = 0;
-
-  const paint = () => {
-    lanyardSwing.style.transform = `rotate(${angle}rad)`;
-    lanyardCard.style.transform = `rotate(${lag}rad)`;
-  };
-
-  function frame(now) {
-    const dt = Math.min((now - last) / 1000, 0.033);
-    last = now;
-
-    if (!drag) {
-      const breeze = Math.sin(now / 1300) * 0.35;
-      vel += (-STIFFNESS * Math.sin(angle) + breeze - DAMPING * vel) * dt;
-      angle += vel * dt;
-    }
-    lag += (-vel * 0.18 - lag) * Math.min(1, dt * 8);
-
-    paint();
-    raf = requestAnimationFrame(frame);
-  }
-
-  paint();
-
-  if (!prefersReducedMotion) {
-    new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(raf);
-      raf = 0;
-      if (entry.isIntersecting) {
-        last = performance.now();
-        raf = requestAnimationFrame(frame);
-      }
-    }).observe(lanyard);
-  }
-
-  lanyardCard.addEventListener('pointerdown', (e) => {
-    drag = { t: e.timeStamp };
-    vel = 0;
-    lanyardCard.setPointerCapture(e.pointerId);
-    lanyardCard.classList.add('is-grabbed');
+if (heroClock) {
+  const fmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Phnom_Penh', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
   });
-
-  lanyardCard.addEventListener('pointermove', (e) => {
-    if (!drag) return;
-    const box = lanyard.getBoundingClientRect();
-    const dx = e.clientX - (box.left + box.width / 2);
-    const dy = Math.max(e.clientY - box.top, 80);
-    const next = clamp(Math.atan2(-dx, dy), MAX_ANGLE);
-    const dt = Math.max((e.timeStamp - drag.t) / 1000, 0.001);
-
-    vel = clamp(0.5 * vel + 0.5 * ((next - angle) / dt), 10);
-    angle = next;
-    drag.t = e.timeStamp;
-    if (prefersReducedMotion) paint();
-  });
-
-  const release = (e) => {
-    if (!drag) return;
-    // A pointer that stopped before letting go has no fling left in it
-    if (e.timeStamp - drag.t > 80) vel = 0;
-    drag = null;
-    lanyardCard.classList.remove('is-grabbed');
-    if (prefersReducedMotion) {
-      angle = 0;
-      vel = 0;
-      paint();
-    }
-  };
-
-  lanyardCard.addEventListener('pointerup', release);
-  lanyardCard.addEventListener('pointercancel', release);
+  const tickClock = () => { heroClock.textContent = fmt.format(new Date()); };
+  tickClock();
+  window.setInterval(tickClock, 1000);
 }
 
 /* --------------------------------------------------------------------------

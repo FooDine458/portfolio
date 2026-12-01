@@ -123,82 +123,71 @@
 
   <main id="top">
 
-    <!-- ===== Hero: asymmetric split. Four text elements, nothing more. ===== -->
-    <section data-sonar class="relative cursor-crosshair overflow-hidden pb-20 pt-16 md:pb-28 md:pt-24">
-      <div aria-hidden="true" class="pointer-events-none absolute -left-[10%] -top-[30%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(200,255,0,0.10),transparent_70%)] blur-[130px]"></div>
+    <!-- ===== Hero: full-height poster. Headline left, portrait centre, bio right, ticker along the floor. ===== -->
+    <section data-sonar class="relative flex min-h-[calc(100svh-3.5rem)] cursor-crosshair flex-col overflow-hidden md:min-h-[calc(100svh-3rem)]">
       <!-- Sonar grid: dot field that answers clicks with expanding rings. See main.js. -->
       <canvas aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full"></canvas>
-      <!-- Soft wash so rings pass underneath the copy without hurting legibility -->
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_48%_60%_at_28%_50%,rgba(10,14,19,0.9)_0%,transparent_100%)]"></div>
 
-      <div class="relative mx-auto grid w-[min(1240px,92%)] items-center gap-14 lg:grid-cols-[1.15fr_.85fr] lg:gap-20">
-        <div>
-          <p class="hero-step hero-step-1 mb-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-lime">
-            <span class="h-px w-8 bg-lime"></span>
-            Junior Frontend Developer
-          </p>
-
-          <h1 class="hero-step hero-step-2 mb-7 font-display text-[clamp(2.5rem,9.5vw,5.75rem)] font-extrabold leading-[0.92] tracking-[-0.03em]">
-            Lim<br /><span class="text-lime">Saifudine</span>
-          </h1>
-
-          <p class="hero-step hero-step-3 mb-9 max-w-[52ch] text-lg leading-relaxed text-dim">
-            ICT undergraduate at AUPP building web and mobile projects in React, Flutter and Java. Looking for an internship.
-          </p>
-
-          <div class="hero-step hero-step-4 flex flex-wrap gap-3">
-            <a href="#work" class="group inline-flex items-center gap-2.5 rounded-full bg-lime px-7 py-3.5 font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime">
-              View work
-              <i class="ph-bold ph-arrow-right transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
-            </a>
-            <a href="#contact" class="inline-flex items-center gap-2.5 rounded-full border border-line px-7 py-3.5 font-semibold text-dim transition-colors duration-200 hover:border-lime/30 hover:bg-lime/5 hover:text-lime active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime">
-              Message me
-            </a>
-          </div>
+      <div class="relative mx-auto flex w-[min(1240px,92%)] flex-1 flex-col justify-between gap-10 pb-10 pt-10 lg:flex-row lg:items-end lg:pb-16">
+        <!-- Portrait: in the flow between button and bio on phones, behind the copy from lg up. The wrapper
+             does the centring so the entry animation's transform can't undo it. -->
+        <div aria-hidden="true" class="pointer-events-none relative order-1 -mt-12 flex h-[60svh] justify-center lg:absolute lg:inset-0 lg:order-none lg:mt-0 lg:h-auto">
+          <img src="assets/profile-cutout.webp" width="1086" height="1112" fetchpriority="high" decoding="async" alt=""
+            class="hero-portrait hero-step hero-step-5 h-full w-auto lg:h-[118%] max-w-none object-cover" />
         </div>
 
-        <!-- Lanyard: strap and card swing as one pendulum from the top of the hero. See main.js. -->
-        <div id="lanyard" class="hero-step hero-step-5 relative mx-auto w-full max-w-[300px] lg:-mt-24 lg:self-start lg:justify-self-center">
-          <div id="lanyardSwing" class="lanyard-swing">
-            <div class="lanyard-strap mx-auto h-[110px] w-7 md:h-[150px]"></div>
-            <div class="lanyard-clip mx-auto -mb-2 h-8 w-5 rounded-b-md"></div>
-            <div id="lanyardCard" class="lanyard-card relative cursor-grab touch-none select-none rounded-2xl border border-line bg-panel p-3 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]">
-              <div aria-hidden="true" class="mx-auto mb-3 mt-1 h-1.5 w-12 rounded-full bg-ink ring-1 ring-white/10"></div>
-              <img src="assets/profile.jpg" width="1086" height="1112" fetchpriority="high" decoding="async" draggable="false"
-                alt="Lim Saifudine in a black suit with arms crossed, against a grey studio backdrop"
-                class="aspect-[4/5] w-full rounded-xl object-cover object-[50%_18%]" />
-              <div class="flex items-end justify-between px-1 pb-1 pt-4">
-                <div>
-                  <p class="font-display text-xl font-bold leading-none">Lim Saifudine</p>
-                  <p class="mt-1.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-faint">ICT &middot; AUPP</p>
-                </div>
-                <span aria-hidden="true" class="mb-1 h-2 w-2 rounded-full bg-lime"></span>
-              </div>
-            </div>
-          </div>
+        <div class="relative lg:mb-[12vh] lg:max-w-[48%]">
+          <h1 class="hero-step hero-step-1 mb-6 font-display font-extrabold uppercase leading-[0.86] tracking-[-0.02em]">
+            <span class="text-outline block text-[clamp(1.75rem,4.2vw,3.25rem)]">Lim</span>
+            <span class="block text-[clamp(1.75rem,9vw,6.5rem)] text-lime">Saifudine</span>
+          </h1>
+          <p class="hero-step hero-step-2 mb-7 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-lime">
+            <span aria-hidden="true">&#10022;</span> Junior Frontend Developer
+          </p>
+          <a href="#work" class="hero-step hero-step-3 group inline-flex items-center gap-2.5 rounded-full bg-lime px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime">
+            View work
+            <i class="ph-bold ph-arrow-right transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="hero-step hero-step-4 relative order-2 max-w-[34ch] lg:order-none lg:text-right">
+          <p class="mb-5 font-mono text-sm leading-relaxed text-dim">
+            I'm Saifudine Lim, an ICT undergraduate at AUPP specializing in AI agentic development and web technologies. Looking for an internship.
+          </p>
+          <p class="inline-flex items-center gap-2 whitespace-nowrap font-mono text-[0.7rem] uppercase tracking-[0.16em] text-lime">
+            <i class="ph-bold ph-globe-hemisphere-east" aria-hidden="true"></i> Based in Phnom Penh
+          </p>
         </div>
       </div>
-    </section>
 
-    <!-- ===== Logo loop: stack breadth at a glance. main.js clones the list so it scrolls endlessly ===== -->
-    <section aria-label="Technologies I work with" class="marquee overflow-hidden border-y border-line bg-ink2 py-8">
-      <div class="marquee-track flex w-max">
-        <ul id="logoLoop" class="flex shrink-0 items-center gap-16 pr-16">
-          <li><a class="logo" href="https://react.dev" target="_blank" rel="noreferrer" aria-label="React" title="React" style="--brand:#61dafb;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/react.svg)"><span></span></a></li>
-          <li><a class="logo" href="https://nextjs.org" target="_blank" rel="noreferrer" aria-label="Next.js" title="Next.js" style="--brand:#ffffff;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/nextdotjs.svg)"><span></span></a></li>
-          <li><a class="logo" href="https://developer.mozilla.org/docs/Web/JavaScript" target="_blank" rel="noreferrer" aria-label="JavaScript" title="JavaScript" style="--brand:#f7df1e;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/javascript.svg)"><span></span></a></li>
-          <li><a class="logo" href="https://flutter.dev" target="_blank" rel="noreferrer" aria-label="Flutter" title="Flutter" style="--brand:#54c5f8;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/flutter.svg)"><span></span></a></li>
-          <li><a class="logo" href="https://dart.dev" target="_blank" rel="noreferrer" aria-label="Dart" title="Dart" style="--brand:#2cb7f6;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/dart.svg)"><span></span></a></li>
-          <li><a class="logo" href="https://openjdk.org" target="_blank" rel="noreferrer" aria-label="Java" title="Java" style="--brand:#ed8b00;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/openjdk.svg)"><span></span></a></li>
-          <li><a class="logo" href="https://python.org" target="_blank" rel="noreferrer" aria-label="Python" title="Python" style="--brand:#ffd43b;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/python.svg)"><span></span></a></li>
-          <li><a class="logo" href="https://fastapi.tiangolo.com" target="_blank" rel="noreferrer" aria-label="FastAPI" title="FastAPI" style="--brand:#05a89a;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/fastapi.svg)"><span></span></a></li>
-          <li><a class="logo" href="https://postgresql.org" target="_blank" rel="noreferrer" aria-label="PostgreSQL" title="PostgreSQL" style="--brand:#6f95f0;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/postgresql.svg)"><span></span></a></li>
-          <li><a class="logo" href="https://docker.com" target="_blank" rel="noreferrer" aria-label="Docker" title="Docker" style="--brand:#2496ed;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/docker.svg)"><span></span></a></li>
-          <li><a class="logo" href="https://tailwindcss.com" target="_blank" rel="noreferrer" aria-label="Tailwind CSS" title="Tailwind CSS" style="--brand:#06b6d4;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/tailwindcss.svg)"><span></span></a></li>
-          <li><a class="logo" href="https://vite.dev" target="_blank" rel="noreferrer" aria-label="Vite" title="Vite" style="--brand:#8f94ff;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/vite.svg)"><span></span></a></li>
-          <li><a class="logo" href="https://git-scm.com" target="_blank" rel="noreferrer" aria-label="Git" title="Git" style="--brand:#f05032;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/git.svg)"><span></span></a></li>
-          <li><a class="logo" href="https://kernel.org" target="_blank" rel="noreferrer" aria-label="Linux" title="Linux" style="--brand:#fcc624;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/linux.svg)"><span></span></a></li>
-        </ul>
+      <!-- Floor strip: local time, stack ticker (main.js clones the list so it scrolls endlessly), availability -->
+      <div class="relative flex items-center gap-6 border-t border-line bg-ink/80 px-[4%] py-4 backdrop-blur-sm">
+        <p class="hidden shrink-0 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-faint md:block">
+          PNH <time id="heroClock" class="ml-1 text-text">--:--:--</time>
+        </p>
+        <div aria-label="Technologies I work with" role="region" class="marquee min-w-0 flex-1 overflow-hidden">
+          <div class="marquee-track flex w-max">
+            <ul id="logoLoop" class="flex shrink-0 items-center gap-14 pr-14">
+              <li><a class="logo logo-sm" href="https://react.dev" target="_blank" rel="noreferrer" aria-label="React" title="React" style="--brand:#61dafb;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/react.svg)"><span></span></a></li>
+              <li><a class="logo logo-sm" href="https://nextjs.org" target="_blank" rel="noreferrer" aria-label="Next.js" title="Next.js" style="--brand:#ffffff;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/nextdotjs.svg)"><span></span></a></li>
+              <li><a class="logo logo-sm" href="https://developer.mozilla.org/docs/Web/JavaScript" target="_blank" rel="noreferrer" aria-label="JavaScript" title="JavaScript" style="--brand:#f7df1e;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/javascript.svg)"><span></span></a></li>
+              <li><a class="logo logo-sm" href="https://flutter.dev" target="_blank" rel="noreferrer" aria-label="Flutter" title="Flutter" style="--brand:#54c5f8;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/flutter.svg)"><span></span></a></li>
+              <li><a class="logo logo-sm" href="https://dart.dev" target="_blank" rel="noreferrer" aria-label="Dart" title="Dart" style="--brand:#2cb7f6;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/dart.svg)"><span></span></a></li>
+              <li><a class="logo logo-sm" href="https://openjdk.org" target="_blank" rel="noreferrer" aria-label="Java" title="Java" style="--brand:#ed8b00;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/openjdk.svg)"><span></span></a></li>
+              <li><a class="logo logo-sm" href="https://python.org" target="_blank" rel="noreferrer" aria-label="Python" title="Python" style="--brand:#ffd43b;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/python.svg)"><span></span></a></li>
+              <li><a class="logo logo-sm" href="https://fastapi.tiangolo.com" target="_blank" rel="noreferrer" aria-label="FastAPI" title="FastAPI" style="--brand:#05a89a;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/fastapi.svg)"><span></span></a></li>
+              <li><a class="logo logo-sm" href="https://postgresql.org" target="_blank" rel="noreferrer" aria-label="PostgreSQL" title="PostgreSQL" style="--brand:#6f95f0;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/postgresql.svg)"><span></span></a></li>
+              <li><a class="logo logo-sm" href="https://docker.com" target="_blank" rel="noreferrer" aria-label="Docker" title="Docker" style="--brand:#2496ed;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/docker.svg)"><span></span></a></li>
+              <li><a class="logo logo-sm" href="https://tailwindcss.com" target="_blank" rel="noreferrer" aria-label="Tailwind CSS" title="Tailwind CSS" style="--brand:#06b6d4;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/tailwindcss.svg)"><span></span></a></li>
+              <li><a class="logo logo-sm" href="https://vite.dev" target="_blank" rel="noreferrer" aria-label="Vite" title="Vite" style="--brand:#8f94ff;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/vite.svg)"><span></span></a></li>
+              <li><a class="logo logo-sm" href="https://git-scm.com" target="_blank" rel="noreferrer" aria-label="Git" title="Git" style="--brand:#f05032;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/git.svg)"><span></span></a></li>
+              <li><a class="logo logo-sm" href="https://kernel.org" target="_blank" rel="noreferrer" aria-label="Linux" title="Linux" style="--brand:#fcc624;--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/linux.svg)"><span></span></a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="hidden shrink-0 items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-lime md:inline-flex">
+          <span class="h-1.5 w-1.5 rounded-full bg-lime"></span> Open to internships
+        </p>
       </div>
     </section>
 
@@ -233,7 +222,7 @@
           </div>
           <div class="tile bg-ink p-6">
             <dt class="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-faint">Based in</dt>
-            <dd class="font-display text-2xl font-extrabold leading-tight text-text">Phnom&nbsp;Penh<span class="block text-base font-medium text-faint">Cambodia</span></dd>
+            <dd class="font-display text-lg font-extrabold sm:text-2xl leading-tight text-text">Phnom Penh<span class="block text-base font-medium text-faint">Cambodia</span></dd>
           </div>
         </dl>
       </div>
@@ -467,7 +456,7 @@
                 <i class="ph-bold ph-map-pin text-xl text-lime" aria-hidden="true"></i>
                 <span class="min-w-0 flex-1">
                   <span class="block font-mono text-xs uppercase tracking-[0.16em] text-faint">Location</span>
-                  <span class="block truncate text-dim">Phnom Penh, Cambodia</span>
+                  <span class="block text-dim">Phnom Penh, Cambodia</span>
                 </span>
               </span>
             </li>
